@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registration</title>
+    <style>
+      :root {
+        --bg: #0b1020;
+        --card: #121a33;
+        --muted: #9aa4bf;
+        --text: #e8ecf8;
+        --primary: #5b8cff;
+        --primary-600: #3f6ef0;
+        --success: #3fd48f;
+        --danger: #ff6b6b;
+        --ring: rgba(91, 140, 255, 0.5);
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: radial-gradient(1000px 600px at 20% -10%, #1b2547, transparent),
+                    radial-gradient(1000px 600px at 120% 10%, #101937, transparent),
+                    var(--bg);
+        color: var(--text);
+        font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 480px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent), var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+        backdrop-filter: blur(8px);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+      }
+      p.sub {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .field {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .field label {
+        grid-column: 1 / -1;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .input {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 10px;
+        padding: 10px 12px;
+        transition: border-color .2s, box-shadow .2s, background .2s;
+      }
+      .input:focus-within {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px var(--ring);
+      }
+      .input input {
+        flex: 1;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--text);
+        font-size: 16px;
+        min-width: 0;
+      }
+      .input .status {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.2);
+        transition: background .2s;
+      }
+      .input.valid .status { background: var(--success); }
+      .input.invalid .status { background: var(--danger); }
+
+      .btn {
+        appearance: none;
+        border: 0;
+        border-radius: 10px;
+        background: var(--primary);
+        color: white;
+        padding: 10px 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform .02s ease, background .2s ease, opacity .2s ease;
+        white-space: nowrap;
+      }
+      .btn:hover { background: var(--primary-600); }
+      .btn:active { transform: translateY(1px); }
+      .btn.secondary { background: rgba(255,255,255,0.08); color: var(--text); }
+      .btn.secondary:hover { background: rgba(255,255,255,0.12); }
+      .btn:disabled { opacity: .55; cursor: not-allowed; }
+
+      .help {
+        grid-column: 1 / -1;
+        font-size: 12px;
+        color: var(--muted);
+        min-height: 16px;
+      }
+
+      .messages { margin-top: 8px; min-height: 20px; }
+      .msg { font-size: 13px; }
+      .msg.ok { color: var(--success); }
+      .msg.err { color: var(--danger); }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 6px;
+      }
+
+      .divider {
+        height: 1px;
+        background: rgba(255,255,255,0.08);
+        margin: 16px 0;
+        border-radius: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" aria-labelledby="title">
+      <h1 id="title">Create your account</h1>
+      <p class="sub">Enter your email and phone number, then confirm both.</p>
+
+      <form id="registrationForm" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <div class="input" id="emailInputWrap">
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <span class="status" aria-hidden="true"></span>
+          </div>
+          <button type="button" class="btn secondary" id="confirmEmailBtn" aria-describedby="emailHelp">Confirm email</button>
+          <div id="emailHelp" class="help" aria-live="polite"></div>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <div class="input" id="phoneInputWrap">
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 555 123 4567" required />
+            <span class="status" aria-hidden="true"></span>
+          </div>
+          <button type="button" class="btn secondary" id="confirmPhoneBtn" aria-describedby="phoneHelp">Confirm phone</button>
+          <div id="phoneHelp" class="help" aria-live="polite"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="actions">
+          <button type="submit" id="submitBtn" class="btn" disabled>Register</button>
+          <button type="reset" class="btn secondary">Clear</button>
+        </div>
+        <div class="messages" aria-live="polite" id="formMessage"></div>
+      </form>
+    </main>
+
+    <script>
+      const emailInput = document.getElementById('email');
+      const phoneInput = document.getElementById('phone');
+      const emailHelp = document.getElementById('emailHelp');
+      const phoneHelp = document.getElementById('phoneHelp');
+      const emailWrap = document.getElementById('emailInputWrap');
+      const phoneWrap = document.getElementById('phoneInputWrap');
+      const confirmEmailBtn = document.getElementById('confirmEmailBtn');
+      const confirmPhoneBtn = document.getElementById('confirmPhoneBtn');
+      const submitBtn = document.getElementById('submitBtn');
+      const form = document.getElementById('registrationForm');
+      const formMessage = document.getElementById('formMessage');
+
+      let emailConfirmed = false;
+      let phoneConfirmed = false;
+
+      function validateEmail(value) {
+        if (!value) return { ok: false, reason: 'Email is required.' };
+        const basic = /.+@.+\..+/i.test(value);
+        if (!basic) return { ok: false, reason: 'Enter a valid email.' };
+        return { ok: true };
+      }
+
+      function normalizePhone(value) {
+        return value.replace(/[^\d+]/g, '');
+      }
+
+      function validatePhone(value) {
+        if (!value) return { ok: false, reason: 'Phone number is required.' };
+        const normalized = normalizePhone(value);
+        // Very permissive: allow 8-15 digits, optional leading +
+        const phoneRe = /^\+?\d{8,15}$/;
+        if (!phoneRe.test(normalized)) {
+          return { ok: false, reason: 'Enter a valid phone (8-15 digits).' };
+        }
+        return { ok: true, normalized };
+      }
+
+      function updateSubmitState() {
+        submitBtn.disabled = !(emailConfirmed && phoneConfirmed);
+      }
+
+      function setWrapValidity(wrapEl, valid) {
+        wrapEl.classList.remove('valid', 'invalid');
+        if (valid === true) wrapEl.classList.add('valid');
+        if (valid === false) wrapEl.classList.add('invalid');
+      }
+
+      confirmEmailBtn.addEventListener('click', () => {
+        const { ok, reason } = validateEmail(emailInput.value.trim());
+        emailConfirmed = ok;
+        setWrapValidity(emailWrap, ok);
+        emailHelp.textContent = ok ? 'Email confirmed.' : reason;
+        updateSubmitState();
+      });
+
+      confirmPhoneBtn.addEventListener('click', () => {
+        const result = validatePhone(phoneInput.value.trim());
+        phoneConfirmed = result.ok;
+        setWrapValidity(phoneWrap, result.ok);
+        phoneHelp.textContent = result.ok ? 'Phone confirmed.' : result.reason;
+        if (result.ok && result.normalized) {
+          phoneInput.value = result.normalized;
+        }
+        updateSubmitState();
+      });
+
+      // Reset confirmations when user edits inputs
+      emailInput.addEventListener('input', () => {
+        emailConfirmed = false;
+        setWrapValidity(emailWrap, null);
+        emailHelp.textContent = '';
+        updateSubmitState();
+      });
+      phoneInput.addEventListener('input', () => {
+        phoneConfirmed = false;
+        setWrapValidity(phoneWrap, null);
+        phoneHelp.textContent = '';
+        updateSubmitState();
+      });
+
+      form.addEventListener('reset', () => {
+        emailConfirmed = false;
+        phoneConfirmed = false;
+        setWrapValidity(emailWrap, null);
+        setWrapValidity(phoneWrap, null);
+        emailHelp.textContent = '';
+        phoneHelp.textContent = '';
+        formMessage.textContent = '';
+        updateSubmitState();
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // Final guard in case of manual enablement
+        const emailOk = validateEmail(emailInput.value.trim()).ok;
+        const phoneOk = validatePhone(phoneInput.value.trim()).ok;
+        if (!(emailOk && phoneOk)) {
+          formMessage.innerHTML = '<div class="msg err">Please confirm both email and phone.</div>';
+          return;
+        }
+        formMessage.innerHTML = '<div class="msg ok">Registered successfully! We\'ll reach out to ' +
+          `<strong>${emailInput.value.trim()}</strong> and <strong>${phoneInput.value.trim()}</strong>.</div>`;
+      });
+    </script>
+  </body>
+  </html>
+
